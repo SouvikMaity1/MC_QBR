@@ -1,0 +1,2105 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Liberation Serif}
+  \setmonofont[Scale=0.82]{DejaVu Sans Mono}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{}{0em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape MC-QBR methodology}
+\fancyhead[R]{\small\itshape S. Maity}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage{float}
+\floatplacement{figure}{H}
+\setlength{\emergencystretch}{3em}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MC-QBR: Methodology, Hamiltonian Dynamics and Quantum ESPRESSO Validation},
+  pdfauthor={Souvik Maity},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MC-QBR: Methodology, Hamiltonian Dynamics and Quantum
+ESPRESSO Validation}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Monte-Carlo quantized-band reflection for
+zero-point-energy leakage in MD and AIMD}
+\author{Souvik Maity}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\setstretch{1.15}
+\hypertarget{preface}{%
+\section{Preface}\label{preface}}
+
+This text explains, step by step, what the MC-QBR code does
+every time it advances a molecular dynamics trajectory. It
+is written for a reader who wants to understand the method
+well enough to defend it to a referee, change it, or extend
+it to new systems.
+
+The chapters follow the order in which the program works.
+Chapters 2 to 5 set up the physics. Chapters 6 to 10
+describe what happens in one time step. Chapter 11 tells how
+each part of the method came to its present form. Chapters
+12 and 13 describe the coupling to Quantum ESPRESSO and how
+it has been validated. The appendix maps every chapter to
+the function in \texttt{zpe\_mcband.py} (version 5) that
+implements it.
+
+Units inside the code are eV, Ångström and atomic mass
+units. The internal time unit is 10.1805 fs.
+
+\hypertarget{abbreviations-and-symbols}{%
+\section{Abbreviations and
+symbols}\label{abbreviations-and-symbols}}
+
+Every short name in this text is spelled out below, with the
+units and the main symbols.
+
+\textbf{Abbreviations}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1622}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8378}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Short name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Full form and meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AIMD & Ab initio molecular dynamics: MD with forces from
+electronic-structure calculations \\
+ASE & Atomic Simulation Environment, a Python library; used
+here to drive \texttt{pw.x} in socket mode \\
+CSV & Comma-separated values (text table, opens in Excel or
+Origin) \\
+DFT & Density functional theory \\
+DVR & Discrete variable representation; sinc-DVR is the
+Colbert--Miller form on a uniform grid \\
+FORTIFY & \texttt{\_FORTIFY\_SOURCE}, a compiler
+buffer-overflow check that stopped QE 6.7 on the test
+machine \\
+HDF5 (.h5) & Hierarchical Data Format, version 5; the format
+of the master data file \\
+i-PI & Interface for path-integral simulations, a Python
+program that drives PIMD \\
+MB & Megabyte \\
+MC & Monte Carlo \\
+MC-QBR & Monte-Carlo quantized-band reflection, the method
+of this text \\
+MCBand, mcband & Code name of MC-QBR in
+\texttt{zpe\_mcband.py} (class \texttt{MCBand}, option
+\texttt{-\/-method\ mcband}) \\
+MD & Molecular dynamics \\
+MPI & Message Passing Interface, used to run \texttt{pw.x}
+on several cores \\
+npy & NumPy array file \\
+PBE & Perdew--Burke--Ernzerhof exchange--correlation
+functional \\
+PIMD & Path-integral molecular dynamics \\
+\texttt{pw.x} & The PWscf (plane-wave self-consistent field)
+program of Quantum ESPRESSO \\
+QE & Quantum ESPRESSO (opEn-Source Package for Research in
+Electronic Structure, Simulation, and Optimization) \\
+qct & Quasi-classical trajectory: the code's name for
+traditional MD without ZPE correction \\
+SCF & Self-consistent field (one DFT ground-state
+calculation) \\
+s.e. & Standard error of the mean over independent seeds \\
+SSSP & Standard Solid-State Pseudopotentials library \\
+TM & Troullier--Martins norm-conserving pseudopotential
+(\texttt{H.pbe-tm.UPF}) \\
+UPF & Unified Pseudopotential Format \\
+XYZ, extxyz & Plain-text atomic-coordinate format; extended
+XYZ also carries velocities and forces \\
+ZPE & Zero-point energy, the lowest vibrational energy a
+quantum bond can have (E₀) \\
+\end{longtable}
+
+\textbf{Units}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Unit & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+amu & Atomic mass unit \\
+Å & Ångström, 10\textsuperscript{−10} m \\
+bohr & Bohr radius, 0.529177 Å \\
+eV, meV & Electronvolt, millielectronvolt \\
+fs, ps & Femtosecond, picosecond \\
+K & Kelvin \\
+Ry & Rydberg, 13.6057 eV (QE's energy unit) \\
+\end{longtable}
+
+\textbf{Symbols}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.1622}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.8378}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Symbol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+v, J & Vibrational and rotational quantum numbers \\
+E\_v, E₀ & Energy of vibrational level v; E₀ is the ZPE \\
+δ & Band width above each level (default 20 meV) \\
+E\_vib & Vibrational energy of a bond, measured from the
+bottom of its effective potential (Ch. 4.2) \\
+r, r\_e, u & Bond length, equilibrium bond length, unit
+vector along the bond \\
+p\_r, p\_t & Radial (vibrational) and perpendicular
+(rotational) relative momentum \\
+P\_c, p\_rel & Centre-of-mass momentum and relative momentum
+of a molecule \\
+m, M, μ & Atom mass, molecular mass M = 2m, reduced mass μ =
+m/2 \\
+V(r), V′, V″ & Bond potential and its first and second
+derivatives \\
+V\_eff, L & Effective (centrifugal) potential and angular
+momentum \\
+D\_e, a & Morse well depth and range parameter \\
+U, F, H & Total potential energy, forces, Hamiltonian \\
+H̃, K̃ & Shadow Hamiltonian of velocity Verlet and its kinetic
+part \\
+c\_r, c\_t & Shadow-energy weights of radial and rotational
+kinetic energy \\
+dt & MD time step \\
+W & Averaging window, one vibrational period in steps \\
+τ\_v, ω & Classical period of band v; harmonic angular
+frequency \\
+K, g & Kinetic energy and velocity of a pair's relative
+motion \\
+s & Common scale factor of the energy pool in a
+reflection \\
+A & Metropolis acceptance probability of a jump \\
+k, T & Boltzmann constant and temperature; T\_trans and
+T\_rot are the translational and rotational temperatures \\
+\end{longtable}
+
+\hypertarget{the-problem-zero-point-energy-leakage}{%
+\section{1. The problem: zero-point energy
+leakage}\label{the-problem-zero-point-energy-leakage}}
+
+Classical molecular dynamics treats nuclei as classical
+particles. Every vibration then behaves like a classical
+oscillator, and a classical oscillator may hold any energy,
+including energies below the quantum zero-point energy
+(ZPE). A real H₂ bond can never hold less than its ZPE of
+about 0.27 eV.
+
+In a trajectory, energy flows constantly between vibration,
+rotation and translation. Over time, classical equipartition
+drains the stiff, high-frequency bond vibrations towards kT
+and gives the energy to soft modes. At room temperature kT
+is 0.026 eV, ten times smaller than the H₂ ZPE. The result
+is called ZPE leakage: bonds that should be ``quantum cold''
+sink below their ZPE, and the lost energy heats translation
+and rotation.
+
+The same happens in ab initio MD (AIMD). The forces come
+from density functional theory, but the nuclei still move
+classically. A better functional or a larger basis does not
+change this. Leakage distorts temperatures, bond-length
+distributions, reaction barriers crossed by hot fragments,
+and isotope effects.
+
+The standard fix for static quantum effects is path-integral
+MD (PIMD), which replaces each nucleus by a ring of beads.
+It is accurate but costs 16 to 64 times a classical run.
+Cheaper corrections exist: ZPE-constrained trajectories,
+quantum thermostats, and local-pair ZPE schemes. Each either
+alters the dynamics strongly, breaks energy conservation, or
+acts only on selected trajectories.
+
+\textbf{What MC-QBR sets out to do.} MC-QBR keeps each
+bond's vibrational energy inside a quantized band of phase
+space while:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  conserving the total energy and the total linear momentum
+  exactly at every step;
+\item
+  leaving the positions, and therefore the forces from the
+  force engine, untouched;
+\item
+  using random, not mirror-like, reflections at the band
+  walls;
+\item
+  letting bonds change quantum level through Monte-Carlo
+  moves that obey detailed balance, so that level
+  populations follow quantum Boltzmann statistics at
+  equilibrium.
+\end{enumerate}
+
+Because only momenta are changed, and only between time
+steps, any force engine can be used unchanged. In this work
+that engine is either an analytic Morse potential or Quantum
+ESPRESSO's \texttt{pw.x}.
+
+\hypertarget{the-central-idea-quantized-bands-in-phase-space}{%
+\section{2. The central idea: quantized bands in phase
+space}\label{the-central-idea-quantized-bands-in-phase-space}}
+
+Picture the phase plane of one bond: bond length r on the
+horizontal axis, radial momentum p\_r on the vertical. A
+classical bond at fixed energy E traces a closed loop, the
+contour on which p\_r²/2μ + V(r) = E. Higher energy means a
+larger loop.
+
+Quantum mechanics allows only certain energies E₀, E₁, E₂,
+\ldots{} The lowest, E₀, is the ZPE. MC-QBR draws, for every
+level v, a thin ring between the contours E\_v and E\_v + δ.
+This ring is the \textbf{band} of level v. The default width
+is δ = 20 meV.
+
+Each molecule carries a level label v. The method keeps the
+molecule's vibrational energy inside its band:
+
+\begin{itemize}
+\tightlist
+\item
+  The inner contour E\_v is the lower wall. For v = 0 it is
+  the ZPE wall, the boundary the original problem asks to
+  protect.
+\item
+  The outer contour E\_v + δ is the upper wall. It prevents
+  the molecule from slowly climbing out of its level by
+  collecting energy from its surroundings.
+\item
+  A molecule that leaves its band is pushed back in by a
+  \textbf{random reflection} that exchanges energy with
+  other degrees of freedom of the system.
+\item
+  A molecule can change band only through a
+  \textbf{Monte-Carlo jump} v → v ± 1, accepted with a
+  probability chosen to give quantum Boltzmann populations.
+\end{itemize}
+
+So the bond behaves like a quantum oscillator in the one
+respect that matters most for leakage: its energy is
+quantized. Everything else (where the atoms are, how they
+move between corrections, how they interact) is ordinary
+classical or ab initio dynamics.
+
+The phase-space figure written by the code
+(\texttt{phase\_space.png}) shows exactly this picture: the
+sampled (r, p\_r) points of many molecules, with the ZPE
+contour and the E₀ + δ contour drawn on top. In traditional
+MD the points spread inside the ZPE loop; in MC-QBR they
+stay in the ring.
+
+\includegraphics[width=1\textwidth,height=\textheight]{../figures/fig_phase_space.png}\\
+
+\emph{Figure 2. Phase space (r, p\_r) of 200 H₂ bonds over
+the second half of a 4 ps Morse run at 3000 K (Chapter
+13.3). (a) Traditional MD: points fill the region inside the
+ZPE contour, so many bonds hold less than their zero-point
+energy. (b) MC-QBR: points gather in the ring between E₀ and
+E₀ + δ; the grey ring is the v = 1 band. The contours are
+drawn for a non-rotating bond (J = 0). The walls act on the
+rotation-corrected E\_vib of Chapter 4.2, so fast rotors
+appear outside the drawn ring.}
+
+Figure 2, at the end of this chapter, shows the order of
+operations in one time step. Each box is a chapter of this
+text.
+
+\includegraphics[width=0.92\textwidth,height=\textheight]{../figures/step_diagram.png}\\
+
+\emph{Figure 2. One time step of MC-QBR: the force engine
+moves the atoms (left); the correction changes momenta only
+(right).}
+
+The force engine is called once per step, in the left
+column. Everything in the right column changes momenta only,
+so the forces the engine returned stay valid.
+
+\hypertarget{ingredients-the-bond-potential-its-quantum-levels-and-its-periods}{%
+\section{3. Ingredients: the bond potential, its quantum
+levels and its
+periods}\label{ingredients-the-bond-potential-its-quantum-levels-and-its-periods}}
+
+The walls are drawn from the exact quantum levels of the
+bond's own potential, so the first job of every run is to
+build that potential and solve the one-dimensional
+Schrödinger equation on it.
+
+\hypertarget{the-bond-potential-vr}{%
+\subsection{3.1 The bond potential
+V(r)}\label{the-bond-potential-vr}}
+
+Two potentials are available.
+
+\textbf{Morse (standalone model).} The H₂ Morse potential
+with spectroscopic parameters:
+
+\[
+V(r) = D_e \left(1 - e^{-a (r - r_e)}\right)^2, \qquad D_e = 4.7446\ \text{eV},\ a = 1.9426\ \text{Å}^{-1},\ r_e = 0.7414\ \text{Å}
+\]
+
+Its first and second derivatives, V′ and V″, are coded
+analytically, because the shadow-energy bookkeeping (Chapter
+6) needs V″.
+
+\textbf{Quantum ESPRESSO (ab initio).} For the QE backend
+the bond potential is computed once with \texttt{pw.x}, at
+the same level of theory as the dynamics: one isolated H₂ in
+a 7 Å cubic box, at 23 bond lengths between 0.48 and 1.25 Å.
+A cubic spline through these energies gives V, V′ and V″.
+The minimum r\_e is located on a fine grid, and V is shifted
+so that V(r\_e) = 0. Outside the computed range the spline
+is clamped, and the level solver sees a high wall.
+
+This curve is used only for the levels, the periods and the
+energy bookkeeping. During the dynamics the forces always
+come from the full periodic DFT calculation, never from the
+spline.
+
+\hypertarget{exact-quantum-levels-by-sinc-dvr}{%
+\subsection{3.2 Exact quantum levels by
+sinc-DVR}\label{exact-quantum-levels-by-sinc-dvr}}
+
+The levels come from the Colbert--Miller sinc discrete
+variable representation (DVR) on a uniform grid of 700
+points between 0.40 and 1.60 Å, with spacing Δx. The
+Hamiltonian matrix is the kinetic matrix plus a diagonal
+potential:
+
+\[
+T_{ii} = \frac{\hbar^2 \pi^2}{6 \mu \Delta x^2}, \qquad T_{ij} = \frac{\hbar^2 (-1)^{i-j}}{\mu \Delta x^2 (i-j)^2} \ (i \neq j), \qquad H_{ij} = T_{ij} + V(r_i)\,\delta_{ij}
+\]
+
+The lowest \texttt{nlev} eigenvalues (default 3) are E₀, E₁,
+E₂. E₀ is the ZPE: 0.2686 eV for Morse H₂, and 0.2642 eV on
+the PBE curve used in the current QE runs, whose ladder is
+0.2642, 0.7722 and 1.265 eV. Changing the isotope to D
+changes μ, and the ZPE drops by close to √2.
+
+The levels are for a non-rotating molecule (J = 0). How the
+method treats rotation is the subject of Chapter 4, and the
+cost of this choice is discussed in Chapter 15.
+
+\hypertarget{classical-vibrational-periods}{%
+\subsection{3.3 Classical vibrational
+periods}\label{classical-vibrational-periods}}
+
+Two parts of the method need the classical vibrational
+period τ(E) of the bond: the length of the averaging window
+(Chapter 7) and the band-area factor in the jump acceptance
+(Chapter 9). It is computed as
+
+\[
+\tau(E) = 2 \int_{r_1}^{r_2} \frac{\mu\, dr}{\sqrt{2\mu\,(E - V(r))}}
+\]
+
+between the turning points r₁ and r₂. The integrand diverges
+at both ends. The substitution r = r₁ + (r₂ − r₁) sin²θ
+removes the divergence, and the integral is evaluated on 20
+001 points in θ.
+
+The averaging window uses the harmonic period 2π/ω, with ω =
+√(V″(r\_e)/μ). For Morse H₂ this is 7.6 fs, which is 76
+steps at dt = 0.1 fs. For the QE curve it is 31 steps at dt
+= 0.25 fs.
+
+\hypertarget{taking-a-molecule-apart-translation-rotation-and-vibration}{%
+\section{4. Taking a molecule apart: translation, rotation
+and
+vibration}\label{taking-a-molecule-apart-translation-rotation-and-vibration}}
+
+The walls act on the vibrational energy alone, so the code
+must split every molecule's motion exactly into translation,
+rotation and vibration. The split is exact: no energy is
+lost or double-counted.
+
+\hypertarget{momenta}{%
+\subsection{4.1 Momenta}\label{momenta}}
+
+Atoms 2k and 2k+1 form molecule k. With atomic momenta p₁
+and p₂, atom mass m, molecular mass M = 2m and reduced mass
+μ = m/2:
+
+\[
+\mathbf{P}_c = \mathbf{p}_1 + \mathbf{p}_2, \qquad \mathbf{p}_{rel} = \tfrac{1}{2}(\mathbf{p}_1 - \mathbf{p}_2), \qquad \frac{p_1^2 + p_2^2}{2m} = \frac{P_c^2}{2M} + \frac{p_{rel}^2}{2\mu}
+\]
+
+The bond vector r = x₁ − x₂ is taken with the minimum-image
+convention in a periodic box. With r = \textbar r\textbar{}
+and unit vector u = r/r, the relative momentum splits into a
+radial part along the bond and a perpendicular part:
+
+\[
+p_r = \mathbf{p}_{rel} \cdot \mathbf{u}, \qquad \mathbf{p}_t = \mathbf{p}_{rel} - p_r \mathbf{u}
+\]
+
+This gives three kinetic energies that add up exactly to the
+molecule's kinetic energy:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kinetic energy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Formula
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Name in the code
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Translation of the centre of mass & P\_c² / 2M &
+\texttt{Et}, \texttt{Ekin\_trans} \\
+Rotation & p\_t² / 2μ & \texttt{Er}, \texttt{Ekin\_rot} \\
+Vibration (along the bond) & p\_r² / 2μ & \texttt{Kv},
+\texttt{Ekin\_vib} \\
+\end{longtable}
+
+The master data file stores all three for every molecule. A
+test confirmed they add up to the molecule's kinetic energy
+within 6×10\textsuperscript{−8} eV, the float32 rounding of
+the file.
+
+\hypertarget{vibrational-energy-of-a-rotating-molecule}{%
+\subsection{4.2 Vibrational energy of a rotating
+molecule}\label{vibrational-energy-of-a-rotating-molecule}}
+
+The obvious definition E\_vib = p\_r²/2μ + V(r) is wrong for
+a rotating molecule. Rotation stretches the bond: the
+centrifugal term L²/(2μr²), with L² = r² p\_t², pushes the
+energy minimum to a longer bond length. A rotating molecule
+sitting quietly at its new minimum has p\_r = 0 but V(r)
+\textgreater{} 0, so the naive formula would report
+vibrational energy it does not have.
+
+The code therefore measures vibration from the bottom of the
+effective potential:
+
+\[
+V_{\text{eff}}(r) = V(r) + \frac{L^2}{2 \mu r^2}, \qquad E_{\text{vib}} = \frac{p_r^2}{2\mu} + V_{\text{eff}}(r) - \min_{r'} V_{\text{eff}}(r')
+\]
+
+The minimum is found for every molecule at once by eight
+Newton iterations on dV\_eff/dr = V′(r) − L²/(μr³) = 0,
+started at r\_e and kept between 0.5 and 1.5 Å. For L = 0
+the expression reduces to p\_r²/2μ + V(r). This is the
+quantity compared with the walls, plotted in the figures,
+and stored as \texttt{Evib} in the master file.
+
+Chapter 11 explains why this matters: an earlier version
+measured from r\_e, and fast rotors then looked
+vibrationally hot, were pushed down, and some dissociated.
+
+\hypertarget{initial-conditions-monte-carlo-sampling-inside-the-bands}{%
+\section{5. Initial conditions: Monte-Carlo sampling inside
+the
+bands}\label{initial-conditions-monte-carlo-sampling-inside-the-bands}}
+
+Every run starts with all molecules already inside their
+bands, at the requested temperature. Both methods
+(traditional MD and MC-QBR) start from the same state when
+they use the same seed, so any difference between them comes
+from the dynamics alone.
+
+The function \texttt{initial\_conditions} works in six
+steps:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Choose a level for each molecule.} v is drawn from
+  the quantum Boltzmann distribution, with probabilities
+  proportional to exp(−(E\_v − E₀)/kT).
+\item
+  \textbf{Choose (r, p\_r) uniformly inside the band.}
+  Points are drawn uniformly in a rectangle that encloses
+  the outer contour E\_v + δ, and kept only if p\_r²/2μ +
+  V(r) lies between E\_v and E\_v + δ (rejection sampling).
+  Uniform sampling in (r, p\_r) is the classical
+  microcanonical measure, so the bond starts at a random
+  phase of its vibration. For up to 5000 molecules this is
+  done one molecule at a time, which reproduces the random
+  sequence of earlier versions exactly. Above 5000 all
+  molecules are sampled together for speed.
+\item
+  \textbf{Orient the bond and give it rotation.} The bond
+  direction u is uniform on the sphere. A perpendicular unit
+  vector is drawn at random, and the rotational kinetic
+  energy along it is drawn from an exponential distribution
+  with mean kT, the classical result for a linear rotor with
+  two rotational degrees of freedom.
+\item
+  \textbf{Give the centre of mass a velocity.} Each
+  component of P\_c is drawn from a Gaussian with variance
+  MkT. The mean is subtracted, so the total linear momentum
+  is exactly zero.
+\item
+  \textbf{Place the molecules.} In a periodic box (QE) the
+  molecules occupy distinct, randomly chosen sites of a
+  cubic grid, so no two start on top of each other. In the
+  Morse gas they are scattered in a large non-periodic box;
+  Morse molecules do not interact, so their positions do not
+  matter.
+\item
+  \textbf{Build atomic positions and momenta} from the
+  molecular quantities: x₁,₂ = X\_c ± (r/2)u and p₁,₂ =
+  P\_c/2 ± p\_rel.
+\end{enumerate}
+
+This start is in quantum equilibrium only for the vibration.
+Translation and rotation start classical and thermal. The
+first half of each run is treated as equilibration and left
+out of all averages.
+
+\hypertarget{hamiltonian-dynamics-and-the-shadow-energy}{%
+\section{6. Hamiltonian dynamics and the shadow
+energy}\label{hamiltonian-dynamics-and-the-shadow-energy}}
+
+Between corrections the system follows ordinary Hamiltonian
+dynamics. The improvement made in this work is in how the
+corrections are booked: every momentum change is charged in
+the energy that the integrator actually conserves, not in
+the textbook energy, so the corrections leave no drift
+behind.
+
+\hypertarget{the-equations-of-motion}{%
+\subsection{6.1 The equations of
+motion}\label{the-equations-of-motion}}
+
+The Hamiltonian of N atoms is
+
+\[
+H(\mathbf{x}, \mathbf{p}) = \sum_{i=1}^{N} \frac{p_i^2}{2m} + U(\mathbf{x})
+\]
+
+where U is the Morse sum or the DFT total energy. Hamilton's
+equations are integrated with velocity Verlet, the standard
+MD integrator. One step of length dt reads, in the code's
+own order:
+
+\[
+\mathbf{p} \leftarrow \mathbf{p} + \tfrac{dt}{2}\mathbf{F}(\mathbf{x}), \qquad \mathbf{x} \leftarrow \mathbf{x} + dt\,\frac{\mathbf{p}}{m}, \qquad \mathbf{F} \leftarrow -\nabla U(\mathbf{x}), \qquad \mathbf{p} \leftarrow \mathbf{p} + \tfrac{dt}{2}\mathbf{F}(\mathbf{x})
+\]
+
+The third line is the only call to the force engine. For QE
+it is one SCF calculation, restarted from the previous
+step's wavefunctions. The time step is 0.1 fs for Morse and
+0.25 fs for QE.
+
+After the second half-kick the step is complete and the
+state (x, p) is consistent. Only then does MC-QBR act: it
+changes some momenta and never the positions, so U and F
+stay exactly what the force engine returned.
+
+\hypertarget{what-verlet-really-conserves}{%
+\subsection{6.2 What Verlet really
+conserves}\label{what-verlet-really-conserves}}
+
+Velocity Verlet does not conserve H exactly. It conserves,
+to very high accuracy and for very long times, a nearby
+\textbf{shadow Hamiltonian} H̃. The exact energy H oscillates
+around a constant value by an amount of order dt², but does
+not drift. For velocity Verlet the leading correction is
+known:
+
+\[
+\tilde{H} = H + dt^2 \left( \frac{1}{12}\, \frac{\mathbf{p}^{\mathsf T} \nabla^2 U\, \mathbf{p}}{m^2} - \frac{1}{24}\, \frac{|\nabla U|^2}{m} \right) + O(dt^4)
+\]
+
+Only the first term depends on momenta. A move that changes
+momenta at fixed positions therefore changes H̃ by a
+different amount than it changes H.
+
+This matters for MC-QBR. Suppose a reflection changes
+momenta so that H is exactly conserved. Then H̃ jumps by a
+small amount of order dt². Thousands of reflections make
+thousands of small random jumps in the integrator's
+conserved quantity: a random walk, seen as a slow drift of
+the total energy. Early versions showed exactly this.
+
+\hypertarget{booking-the-corrections-in-h}{%
+\subsection{6.3 Booking the corrections in
+H̃}\label{booking-the-corrections-in-h}}
+
+For a bond with potential V(r), the Hessian along the bond
+is V″(r) and perpendicular to it V′(r)/r. Inserting this
+into the momentum term of H̃ gives each molecule a weighted
+kinetic energy:
+
+\[
+\tilde{K} = \frac{P_c^2}{2M} + c_r \frac{p_r^2}{2\mu} + c_t \frac{p_t^2}{2\mu}, \qquad c_r = 1 + \frac{dt^2\, V''(r)}{6\mu}, \qquad c_t = 1 + \frac{dt^2\, V'(r)}{6 \mu r}
+\]
+
+The centre-of-mass term carries no factor because nothing in
+V(r) acts on it. The factors are close to 1. For H₂ at r\_e
+and dt = 0.1 fs, c\_r − 1 is about 1×10\textsuperscript{−3}.
+
+Every MC-QBR move is charged in K̃:
+
+\begin{itemize}
+\tightlist
+\item
+  when the vibrational kinetic energy of molecule i changes
+  by dE, the energy taken from the partner pool is c\_r·dE,
+  not dE (the variable \texttt{pay} in \texttt{\_move});
+\item
+  the rotational part of the pool is valued with c\_t;
+\item
+  the collision bath of the Morse model also solves for the
+  exact K̃-conserving outcome (Chapter 10).
+\end{itemize}
+
+Each move then leaves H̃ unchanged, and Verlet keeps
+conserving it afterwards. In a 6000-molecule test the
+relative drift of the total energy over the run was
+1×10\textsuperscript{−9} with MC-QBR, against
+2×10\textsuperscript{−6} for plain MD under the same
+settings. That run lasted only 30 fs, so these numbers show
+the size of the effect, not a converged result.
+
+\hypertarget{the-other-conservation-laws}{%
+\subsection{6.4 The other conservation
+laws}\label{the-other-conservation-laws}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Total linear momentum.} Every move between two
+  molecules keeps the pair's total momentum P\_c,i + P\_c,j
+  fixed. The total momentum stays zero to about
+  10\textsuperscript{−13} (the maximum
+  \textbar P\_total\textbar{} reported in each run).
+\item
+  \textbf{Positions and forces.} Untouched by construction.
+\item
+  \textbf{Angular momentum.} Not conserved: the random
+  rotation of p\_t about the bond changes the direction of
+  each molecule's angular momentum. In a periodic box total
+  angular momentum is not conserved by the dynamics anyway,
+  so this costs nothing physically.
+\end{itemize}
+
+\hypertarget{the-reflection-criterion-when-is-a-molecule-outside-its-band}{%
+\section{7. The reflection criterion: when is a molecule
+outside its
+band?}\label{the-reflection-criterion-when-is-a-molecule-outside-its-band}}
+
+A molecule is reflected only when its vibrational energy,
+averaged over one full vibrational period, lies outside its
+band. Both halves of that sentence are deliberate. Averaging
+prevents false alarms from the ordinary oscillation of a
+bond, and testing both edges of the band prevents a slow
+upward bias.
+
+\hypertarget{why-not-test-the-instantaneous-energy}{%
+\subsection{7.1 Why not test the instantaneous
+energy?}\label{why-not-test-the-instantaneous-energy}}
+
+In an isolated bond E\_vib is constant. In a liquid or a
+dense gas the bond is continuously pushed by its neighbours,
+and E\_vib computed at one instant fluctuates around its
+mean within every single vibration. A wall on the
+instantaneous value fires on these harmless fluctuations,
+adds energy each time, and never takes it back. In a 500 fs
+QE run, an instantaneous one-sided ZPE wall left the mean
+vibrational energy 82 meV above the ZPE, much higher than
+the quantum value.
+
+\hypertarget{the-averaging-window}{%
+\subsection{7.2 The averaging
+window}\label{the-averaging-window}}
+
+The code keeps, for every molecule, a ring buffer \texttt{H}
+of its last W values of E\_vib. W is one vibrational period
+in steps (Chapter 3.3): 76 steps for Morse H₂ at 0.1 fs, 31
+steps for the QE curve at 0.25 fs. The option
+\texttt{win\_periods} scales it.
+
+After every MD step the new E\_vib of all molecules is
+written into the buffer (\texttt{MCBand.push}). A counter
+\texttt{nH} records how many steps each molecule has been
+observed since its last correction.
+
+\hypertarget{the-test-line-by-line}{%
+\subsection{7.3 The test, line by
+line}\label{the-test-line-by-line}}
+
+The test sits in part 2 of \texttt{MCBand.step}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{avg }\OperatorTok{=} \VariableTok{self}\NormalTok{.H.mean(}\DecValTok{1}\NormalTok{)                    }\CommentTok{\# E\_vib averaged over the last W steps}
+\NormalTok{lo  }\OperatorTok{=} \VariableTok{self}\NormalTok{.lev[}\VariableTok{self}\NormalTok{.vq]                 }\CommentTok{\# lower wall E\_v (= ZPE for v = 0)}
+\NormalTok{i }\OperatorTok{=}\NormalTok{ np.where((}\VariableTok{self}\NormalTok{.nH }\OperatorTok{\textgreater{}=} \VariableTok{self}\NormalTok{.win) }\OperatorTok{\&}\NormalTok{ bound }\OperatorTok{\&}
+\NormalTok{             ((avg }\OperatorTok{\textless{}}\NormalTok{ lo) }\OperatorTok{|}\NormalTok{ (avg }\OperatorTok{\textgreater{}}\NormalTok{ lo }\OperatorTok{+}\NormalTok{ c[}\StringTok{"delta"}\NormalTok{])))[}\DecValTok{0}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{avg} is the period-averaged vibrational energy of
+  every molecule.
+\item
+  \texttt{lo} is each molecule's lower wall, the level it is
+  in. For a molecule in v = 0 this is the ZPE.
+\item
+  A molecule is flagged only if \textbf{all three}
+  conditions hold:
+
+  \begin{enumerate}
+  \def\labelenumii{\arabic{enumii}.}
+  \tightlist
+  \item
+    \texttt{nH\ \textgreater{}=\ win}: a full window has
+    passed since its last correction, so the average
+    describes its new state and not a mix of old and new;
+  \item
+    \texttt{bound}: its bond is shorter than 2.0 Å
+    (\texttt{r\_bound}). A dissociated molecule is no longer
+    a bond and is left alone;
+  \item
+    its average lies below the lower wall \textbf{or} above
+    the upper wall E\_v + δ.
+  \end{enumerate}
+\end{enumerate}
+
+\hypertarget{why-two-walls}{%
+\subsection{7.4 Why two walls}\label{why-two-walls}}
+
+The first versions had only the ZPE floor. A floor alone
+acts as a ratchet. Energy that falls below is put back,
+energy that rises above stays, and the bath keeps feeding
+the bond. The bond then equilibrates to roughly ZPE + kT,
+its classical share on top of the quantum floor, which is
+wrong. The upper wall at E\_v + δ removes this bias: a
+molecule that has climbed out of its band is brought back
+down, and the energy goes back to the bath.
+
+The band width δ = 20 meV is a numerical parameter, not
+physics. It must be wide enough that the walls are not hit
+constantly, and narrow compared with the level spacing
+(about 0.5 eV for H₂). Because molecules sit uniformly
+within the band, the mean vibrational energy carries an
+offset of about δ/2 = 10 meV above the quantum value. This
+offset is known and can be subtracted or reduced by
+narrowing δ.
+
+\hypertarget{the-target-energy}{%
+\subsection{7.5 The target energy}\label{the-target-energy}}
+
+A flagged molecule is not sent to exactly E\_v. It is sent
+to a random energy in the band:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{dE }\OperatorTok{=}\NormalTok{ lo[i] }\OperatorTok{+}\NormalTok{ rng.uniform(}\DecValTok{0}\NormalTok{, c[}\StringTok{"delta"}\NormalTok{], }\BuiltInTok{len}\NormalTok{(i)) }\OperatorTok{{-}}\NormalTok{ avg[i]}
+\end{Highlighting}
+\end{Shaded}
+
+dE \textgreater{} 0 means the molecule leaked below its wall
+and receives energy. dE \textless{} 0 means it rose above
+its band and gives energy away. The randomness keeps
+molecules from piling up on the wall itself.
+
+The leakage figure reported by the code uses the same period
+average, with a 10 meV margin: a molecule counts as leaked
+if its averaged E\_vib is more than 10 meV below the ZPE.
+This threshold affects only the statistic, never the
+dynamics.
+
+\hypertarget{the-random-reflection-line-by-line}{%
+\section{8. The random reflection, line by
+line}\label{the-random-reflection-line-by-line}}
+
+The reflection puts the energy dE into the vibration of the
+flagged molecule i and takes the same amount (in shadow
+energy) from a pool made of i's own rotation and the
+relative translation of i and a partner j. Every direction
+it touches is randomized: the sign of the vibrational
+momentum, the orientation of the rotation, and the direction
+of the relative velocity. Nothing is simply mirrored.
+
+\hypertarget{choosing-a-partner}{%
+\subsection{8.1 Choosing a
+partner}\label{choosing-a-partner}}
+
+The energy has to come from somewhere, because the total
+must stay fixed. For each flagged molecule the code draws a
+random partner j and checks that the pool can pay:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{others }\OperatorTok{=}\NormalTok{ np.setdiff1d(np.arange(n), i)          }\CommentTok{\# molecules not flagged themselves}
+\NormalTok{jj }\OperatorTok{=}\NormalTok{ others[rng.integers(others.size, size}\OperatorTok{=}\NormalTok{todo.size)]}
+\NormalTok{good }\OperatorTok{=} \FloatTok{0.25}\OperatorTok{*}\NormalTok{M}\OperatorTok{*|}\NormalTok{Pc\_i }\OperatorTok{{-}}\NormalTok{ Pc\_j}\OperatorTok{|\^{}}\DecValTok{2}\OperatorTok{/}\NormalTok{M}\OperatorTok{\^{}}\DecValTok{2} \OperatorTok{+}\NormalTok{ Erot\_i }\OperatorTok{\textgreater{}} \FloatTok{1.01} \OperatorTok{*}\NormalTok{ dE}
+\end{Highlighting}
+\end{Shaded}
+
+The first term is the kinetic energy of the pair's relative
+motion (reduced mass M/2). The second is molecule i's
+rotational energy. Up to 16 random draws
+(\texttt{partner\_tries}) are made. A molecule that finds no
+partner is counted as \texttt{failed} and is simply tried
+again at the next step.
+
+Partners come only from molecules that are not flagged
+themselves. Since version 4 this rule keeps a flagged
+molecule from being blocked by serving as someone else's
+partner. If two flagged molecules pick the same partner, the
+first keeps it and the other waits one step. As a result no
+molecule takes part in two moves at once, and all moves of a
+step can be applied together.
+
+\hypertarget{the-move-mcband._move}{%
+\subsection{\texorpdfstring{8.2 The move
+(\texttt{MCBand.\_move})}{8.2 The move (MCBand.\_move)}}\label{the-move-mcband._move}}
+
+The numbered steps below are the numbered comments in the
+code.
+
+\textbf{Step 1. Relative velocity and its energy.}
+
+\[
+\mathbf{g} = \frac{\mathbf{P}_{c,i} - \mathbf{P}_{c,j}}{M}, \qquad K = \tfrac{1}{4} M g^2
+\]
+
+\textbf{Step 2. The new vibrational momentum.} The
+vibrational kinetic energy must change by dE:
+
+\[
+p_r'^2 = p_r^2 + 2\mu\, dE
+\]
+
+\textbf{Step 3. What the pool pays}, in shadow energy
+(Chapter 6.3): pay = c\_r·dE.
+
+\textbf{Step 4. The pool.} pool = K + c\_t·p\_t²/2μ:
+relative translation plus the shadow-weighted rotation of i.
+
+\textbf{Step 5. Is the move possible?} It needs pool − pay
+\textgreater{} 0 (the pool can pay) and p\_r′² ≥ 0 (the
+vibration can give up the energy). The second condition
+fails when a molecule that must lose energy sits near a
+turning point, where p\_r is small. Such a move is counted
+as \texttt{deferred} and retried at the next step, when the
+bond has moved on.
+
+\textbf{Step 6. One common scale factor.}
+
+\[
+s = \sqrt{\frac{\text{pool} - \text{pay}}{\text{pool}}}
+\]
+
+Both members of the pool are scaled by s: the relative speed
+g and the rotational momentum p\_t. Both kinetic energies
+are quadratic in their momenta, so the pool's energy becomes
+s²·pool = pool − pay. Scaling both by the same factor takes
+energy from translation and rotation in proportion to what
+each holds. This prevents a systematic pump from one into
+the other (Chapter 11).
+
+\textbf{Step 7. Relative translation: a new random
+direction.} The pair's centre-of-mass momentum P\_cm =
+(P\_c,i + P\_c,j)/2 is kept, so total momentum is conserved.
+The relative velocity keeps its new magnitude s·g but points
+in a direction drawn uniformly on the sphere.
+
+\textbf{Step 8. Rotation: a random angle about the bond.}
+p\_t is scaled by s and rotated about the bond axis u by an
+angle drawn uniformly in {[}0, 2π), with the Rodrigues
+formula. It stays perpendicular to the bond, so it stays
+rotation.
+
+\textbf{Step 9. Vibration: the new magnitude with a random
+sign.}
+
+\[
+p_r' = \pm \sqrt{p_r'^2}, \qquad \text{sign chosen with probability } \tfrac{1}{2}
+\]
+
+This is the step that replaces the mirror reflection p → −p
+of the original idea. The bond is sent inward or outward at
+random, independently of how it arrived.
+
+\textbf{Step 10. Write back.} Molecule i receives its new
+centre-of-mass momentum and relative momentum p\_r′u +
+p\_t′. Partner j receives only its new centre-of-mass
+momentum; its own vibration and rotation are not touched.
+
+\hypertarget{the-energy-balance-of-one-reflection}{%
+\subsection{8.3 The energy balance of one
+reflection}\label{the-energy-balance-of-one-reflection}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part of the system
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in shadow energy
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Vibration of i & + c\_r·dE \\
+Rotation of i and relative translation of i and j & − pay =
+− c\_r·dE \\
+Potential energy (positions unchanged) & 0 \\
+\textbf{Total} & \textbf{0} \\
+\end{longtable}
+
+The same move runs in reverse for a molecule above its band:
+dE is negative, the vibration gives energy, and the pool
+receives it (s \textgreater{} 1).
+
+\hypertarget{what-the-counters-mean}{%
+\subsection{8.4 What the counters
+mean}\label{what-the-counters-mean}}
+
+Each step the code records how many molecules were flagged,
+how many reflections were done on the lower (ZPE) side and
+on the upper side, how many were deferred, and how many
+found no partner or a busy one. Their ratio, reflections
+divided by flagged, is the \textbf{reflection success ratio}
+printed in the acceptance report. Flagged molecules that
+were not reflected are retried at the next step, so a
+success ratio below 1 delays corrections by a step or a few;
+it does not lose them. In a 30 fs test with 6000 molecules
+the ratio was 0.65.
+
+\hypertarget{monte-carlo-quantum-jumps-and-detailed-balance}{%
+\section{9. Monte-Carlo quantum jumps and detailed
+balance}\label{monte-carlo-quantum-jumps-and-detailed-balance}}
+
+Walls alone would freeze every molecule in the level it
+started in. Real molecules are excited and de-excited by
+collisions, and at equilibrium the level populations follow
+exp(−E\_v/kT). MC-QBR reproduces this with Monte-Carlo moves
+v → v ± 1 whose acceptance probability is chosen to satisfy
+detailed balance.
+
+\hypertarget{the-steps-part-1-of-mcband.step}{%
+\subsection{\texorpdfstring{9.1 The steps (part 1 of
+\texttt{MCBand.step})}{9.1 The steps (part 1 of MCBand.step)}}\label{the-steps-part-1-of-mcband.step}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Who tries.} Each bound molecule tries a jump with
+  probability \texttt{p\_hop} = 0.02 per step, but only when
+  it is near the bottom of its well, V(r) \textless{} 0.05
+  eV (\texttt{hop\_vmax}). There the vibrational kinetic
+  energy is largest, so p\_r′² stays positive for an upward
+  jump, and the jump happens where the energy change is
+  carried entirely by momentum.
+\item
+  \textbf{Up or down.} The direction is random. A target
+  outside the ladder (v = −1, or v = nlev) is rejected and
+  counted as \texttt{jump\_out\_of\_ladder}.
+\item
+  \textbf{A partner.} A random partner j is drawn. Pairs
+  that share a molecule are dropped for this step
+  (\texttt{jump\_partner\_busy}).
+\item
+  \textbf{The energy.} dE = E\_v′ − E\_v (about +0.5 eV for
+  H₂ v = 0 → 1). It must come from (or go to) the relative
+  translation K of the pair.
+\item
+  \textbf{Energetically possible?} It needs K − dE
+  \textgreater{} 0 and p\_r′² \textgreater{} 0. If not, the
+  jump is rejected (\texttt{jump\_rej\_energy}).
+\item
+  \textbf{Metropolis test.} The jump is accepted with
+  probability A (below); otherwise
+  \texttt{jump\_rej\_metropolis}.
+\item
+  \textbf{The move.} An accepted jump uses the same
+  \texttt{\_move} routine as the walls, with the pool
+  limited to relative translation (\texttt{use\_rot=False}),
+  the random sign of p\_r and the random direction of g. The
+  molecule's label becomes v′ and its averaging window
+  restarts.
+\end{enumerate}
+
+\hypertarget{the-acceptance-probability}{%
+\subsection{9.2 The acceptance
+probability}\label{the-acceptance-probability}}
+
+\[
+A = \min\left(1,\ \sqrt{\frac{K - dE}{K}} \cdot \frac{|p_r|}{|p_r'|} \cdot \frac{\tau_v}{\tau_{v'}}\right)
+\]
+
+Each factor is the ratio of phase-space weights after and
+before the move:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{√(K′/K)} with K′ = K − dE: the density of states
+  of the pair's relative motion in three dimensions grows as
+  √K. A jump that drains the relative motion is penalized,
+  and one that feeds it is favoured.
+\item
+  \textbf{\textbar p\_r\textbar/\textbar p\_r′\textbar{}}:
+  at fixed bond length, the density of energy states along
+  the radial direction is proportional to
+  1/\textbar p\_r\textbar{} (since dE = p\_r dp\_r/μ). This
+  factor corrects for the change of radial momentum at the
+  moment of the jump.
+\item
+  \textbf{τ\_v/τ\_v′}: the band of level v has phase-space
+  area δ·τ\_v, which differs from level to level. In quantum
+  mechanics every level carries the same weight, one state.
+  Without this factor, levels with wider bands would be
+  over-populated.
+\end{itemize}
+
+The combination is designed so that, at equilibrium,
+populations follow exp(−E\_v/kT). The Morse validation in
+Chapter 13 tests this numerically. It reproduces the
+Boltzmann populations to within a few percent, with a
+remaining excess of about 6\% in v = 1 that is not yet
+explained (Chapter 15).
+
+\hypertarget{what-the-acceptance-ratio-tells-you}{%
+\subsection{9.3 What the acceptance ratio tells
+you}\label{what-the-acceptance-ratio-tells-you}}
+
+The acceptance ratio printed by the code is accepted jumps
+divided by attempted jumps. At low temperature it is small,
+and this is correct physics, not a defect. At 1000 K, kT =
+0.086 eV, while an upward jump needs about 0.5 eV of
+relative translational energy. Almost every upward attempt
+fails the energy test. In a short 6000-molecule test at 1000
+K the ratio was about 0.003.
+
+The more useful check is \textbf{net up − down}. At
+equilibrium the numbers of accepted upward and downward
+jumps must match within noise. A persistent imbalance means
+the populations are still relaxing, or something is wrong.
+
+\hypertarget{the-collision-bath-of-the-morse-model}{%
+\section{10. The collision bath of the Morse
+model}\label{the-collision-bath-of-the-morse-model}}
+
+Morse molecules have no forces between them, so on their own
+they would never exchange energy and no leakage could occur.
+A bath of small-angle binary collisions supplies the energy
+exchange that a real fluid gets from intermolecular forces.
+It is used only with the Morse backend; with QE the DFT
+forces do this job.
+
+Each step (function \texttt{collisions}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{How many.} The number of collisions is drawn from
+  a Poisson distribution with mean \texttt{coll\_freq} × N ×
+  dt, with \texttt{coll\_freq} = 1/20 fs\textsuperscript{−1}
+  per molecule. Each molecule therefore collides about once
+  every 20 fs.
+\item
+  \textbf{Who.} Random pairs of different molecules, one
+  random atom from each. Pairs that share a molecule are
+  dropped, so all collisions of a step can be applied
+  together.
+\item
+  \textbf{The scattering.} The two atoms' relative momentum
+  is rotated by a random angle up to 30°
+  (\texttt{coll\_angle}) about a random axis. The pair's
+  centre-of-mass momentum is kept, so momentum is conserved
+  exactly.
+\item
+  \textbf{Exact shadow-energy conservation.} Rotating the
+  relative momentum of two atoms conserves their own kinetic
+  energy, but it changes how that energy is split between
+  translation, rotation and vibration of the two molecules.
+  These modes carry different shadow weights (1, c\_t,
+  c\_r), so the molecules' shadow energy changes by a small
+  amount. The code therefore rescales the magnitude s of the
+  new relative momentum. The shadow kinetic energy of the
+  two molecules is exactly quadratic in s, K(s) = a s² + b s
+  + c.~Evaluating it at s = 0, 1 and −1 gives a, b and c,
+  and the root of K(s) = K₀ closest to the old magnitude is
+  taken. The collision then conserves the shadow energy
+  exactly.
+\end{enumerate}
+
+Without step 4 the bath alone produced a slow random-walk
+energy drift (Chapter 11). With it, the Morse runs conserve
+energy as well as plain Verlet.
+
+The bath is a model of a fluid, not a fluid. Morse results
+test the internal consistency of the method (energy
+conservation, populations, leakage statistics) under
+controlled conditions. Physical conclusions for a real
+material come from the QE runs.
+
+\hypertarget{how-the-method-reached-its-present-form}{%
+\section{11. How the method reached its present
+form}\label{how-the-method-reached-its-present-form}}
+
+The starting point was a simple and attractive idea: build
+the (x, p) phase space of a bond from its Morse potential,
+mark the ZPE boundary, and when a trajectory tries to enter
+the forbidden region, reflect it, not with p → −p, but
+randomly, while conserving the total energy. Every feature
+described in Chapters 6 to 9 exists because a simpler
+version failed a test. The table lists each defect found,
+how it showed up, and what replaced it.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Earlier version
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What went wrong
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Present solution
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Where
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Reflection inside one 1D oscillator & Energy can only be
+conserved trivially: a 1D reflection cannot add the missing
+energy & Energy exchanged between modes in 3D: vibration of
+i with the rotation of i and translation of a partner & Ch.
+8 \\
+2 & Mirror reflection p → −p & Not random, and it changes no
+energy at all & Random sign of p\_r, random rotation of
+p\_t, random direction of relative velocity & Ch. 8.2 \\
+3 & Molecular decomposition computed once, used for several
+moves & Stale momenta when two moves touched the same
+molecule & Fresh decomposition; since version 4, disjoint
+pairs so all moves of a step are independent & Ch. 8.1 \\
+4 & Moves conserved the exact energy H & Slow energy drift:
+each move kicked Verlet's conserved shadow energy & Moves
+booked in the shadow energy with c\_r and c\_t & Ch. 6.3 \\
+5 & Collision bath conserved H & Random-walk drift from
+collisions alone & Shadow-exact collisions by solving a
+quadratic for the new relative speed & Ch. 10 \\
+6 & ZPE floor only (one wall) & Ratchet: bonds equilibrated
+near ZPE + kT, too hot & Two-sided bands with an upper wall
+E\_v + δ, plus Monte-Carlo level jumps & Ch. 7.4, 9 \\
+7 & Wall on the instantaneous E\_vib & False triggers from
+normal fluctuations: +82 meV above ZPE in a 500 fs QE run &
+Wall on E\_vib averaged over one vibrational period & Ch.
+7.1 \\
+8 & E\_vib measured from V(r\_e) for rotating molecules &
+Fast rotors looked vibrationally hot, were cooled, and some
+dissociated & E\_vib measured from the minimum of the
+centrifugal effective potential & Ch. 4.2 \\
+9 & Wall energy taken from translation only & Rotational
+temperature drifted: systematic pump between translation and
+rotation & Pool = own rotation + relative translation, both
+scaled by one factor & Ch. 8.2, step 6 \\
+10 & Jump acceptance without band areas & Levels with wider
+bands over-populated & Factor τ\_v/τ\_v′ in the acceptance &
+Ch. 9.2 \\
+11 & Wall partners drawn from all molecules (version 4
+draft) & 49\% of flagged moves blocked when a flagged
+molecule was someone else's partner & Partners drawn only
+from unflagged molecules; success ratio 0.40 → 0.65 in the
+same test & Ch. 8.1 \\
+12 & One molecule at a time in Python loops & Days of
+computing for 50 000 molecules & All moves of a step done
+together on arrays; about 60 ms per step at 50 000 molecules
+on one core & v4 \\
+\end{longtable}
+
+Two lessons run through this list. First, conserving energy
+is easy to state and easy to violate in small ways that
+accumulate: the shadow-energy bookkeeping (rows 4 and 5) is
+what makes long runs possible. Second, any one-sided or
+instantaneous correction biases the result upward, because
+it adds energy on every false alarm and never removes it.
+The period-averaged, two-sided band (rows 6 and 7) is the
+answer to both.
+
+One claim made from a single early run was later withdrawn
+when repeated seeds did not support it. Since then, findings
+are averaged over independent seeds and reported as mean ±
+standard error; numbers from single runs or short tests are
+labelled as such.
+
+\hypertarget{coupling-to-quantum-espresso-the-improved-software}{%
+\section{12. Coupling to Quantum ESPRESSO: the improved
+software}\label{coupling-to-quantum-espresso-the-improved-software}}
+
+The ``improved software'' is Quantum ESPRESSO with MC-QBR
+added, but QE itself is not modified or recompiled. The
+Python driver owns the time integration and the corrections,
+and uses \texttt{pw.x} only to compute the energy and the
+forces at the positions it supplies. This keeps the change
+transparent: any QE version, pseudopotential or functional
+that \texttt{pw.x} accepts can be used, and a referee can
+check that the electronic structure is exactly QE's.
+
+\hypertarget{the-three-tracks}{%
+\subsection{12.1 The three tracks}\label{the-three-tracks}}
+
+The project compares three ways of running the same system:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Track
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What runs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Integrator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ZPE treatment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. Own code & \texttt{zpe\_mcband.py}, Morse backend &
+Driver (velocity Verlet) & MC-QBR or none \\
+2. Traditional software & \texttt{pw.x} with
+\texttt{calculation=\textquotesingle{}md\textquotesingle{}},
+unchanged & QE's own Verlet & None \\
+2b. Traditional, through the driver &
+\texttt{zpe\_mcband.py\ -\/-method\ qct}, QE backend &
+Driver & None \\
+3. Improved software &
+\texttt{zpe\_mcband.py\ -\/-method\ mcband}, QE backend &
+Driver & MC-QBR \\
+\end{longtable}
+
+Track 2b is the bridge. It is the same physics as track 2
+but runs through the driver, so comparing 2 with 2b tests
+the driver, and comparing 2b with 3 isolates the effect of
+MC-QBR.
+
+\hypertarget{one-time-step-with-qe-file-mode}{%
+\subsection{12.2 One time step with QE (file
+mode)}\label{one-time-step-with-qe-file-mode}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The driver advances the momenta by half a step and the
+  positions by a full step (Chapter 6.1).
+\item
+  It writes a \texttt{pw.x} input with the new positions: a
+  cubic box with \texttt{ibrav=1}, the chosen cutoffs,
+  Gamma-point sampling, \texttt{conv\_thr\ =\ 1e-10},
+  \texttt{tprnfor\ =\ .true.} (forces printed), and, after
+  the first step,
+  \texttt{startingwfc=\textquotesingle{}file\textquotesingle{}}
+  and
+  \texttt{startingpot=\textquotesingle{}file\textquotesingle{}}.
+  The SCF therefore restarts from the previous step's
+  converged wavefunctions and density, which saves most of
+  the SCF cost.
+\item
+  It runs \texttt{pw.x} (through MPI if more than one
+  process is requested) and waits.
+\item
+  It checks that the output contains ``convergence has been
+  achieved''. If not, it saves the output to
+  \texttt{failed.out} and stops, rather than continue with
+  bad forces.
+\item
+  It reads the total energy from the line beginning with
+  ``!'' and the forces from the force block, and converts
+  them from Ry to eV and from Ry/bohr to eV/Å.
+\item
+  It completes the second half-kick, then applies MC-QBR
+  exactly as with Morse (Chapters 7 to 9). Nothing in the
+  correction depends on which force engine is used.
+\end{enumerate}
+
+\textbf{Socket mode} (\texttt{-\/-qe\_mode\ socket}, QE 7 or
+newer) does the same through ASE's i-PI socket interface.
+\texttt{pw.x} stays alive between steps and receives new
+positions through the socket, which avoids restarting the
+program every step. It is the faster route on a cluster. It
+still has to pass the smoke test on the user's QE build. On
+the QE 6.7 build used here it crashed, so all runs here used
+file mode.
+
+\hypertarget{setup-of-the-hux2082-runs}{%
+\subsection{12.3 Setup of the H₂
+runs}\label{setup-of-the-hux2082-runs}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reference curve.} Isolated H₂ in a 7 Å box at 23
+  bond lengths, computed once and cached
+  (\texttt{curve.npy}), then splined (Chapter 3.1). On the
+  curve used here, E₀ = 0.2642 eV and the averaging window
+  is 31 steps at 0.25 fs.
+\item
+  \textbf{Cell.} 22 Å³ per molecule, a dense fluid. For 16
+  H₂ the cubic box is 7.06 Å.
+\item
+  \textbf{Electronic structure in the runs on this machine.}
+  PBE, the norm-conserving pseudopotential
+  \texttt{H.pbe-tm.UPF}, \texttt{ecutwfc} = 50 Ry,
+  \texttt{ecutrho} = 200 Ry. The cluster package defaults to
+  the SSSP ultrasoft hydrogen pseudopotential, with the
+  cutoff to be fixed by the convergence job before
+  production.
+\item
+  \textbf{Time step.} 0.25 fs, recorded every step.
+\end{itemize}
+
+\hypertarget{practical-problems-met-on-the-test-machine}{%
+\subsection{12.4 Practical problems met on the test
+machine}\label{practical-problems-met-on-the-test-machine}}
+
+These concern only the QE 6.7 build on the machine used
+here. They do not affect the method and should not appear on
+a recent QE installation.
+
+\begin{itemize}
+\tightlist
+\item
+  The Ubuntu QE 6.7 package aborted at start with a
+  buffer-overflow check in \texttt{snprintf} (a compiler
+  FORTIFY check). A small library loaded with
+  \texttt{LD\_PRELOAD} replaces that call. The driver
+  exposes this as \texttt{-\/-preload}.
+\item
+  \texttt{mpirun} refuses to run as root by default; the MPI
+  command line is configurable (\texttt{-\/-mpi\_command}).
+\item
+  Socket mode crashed in this build, hence file mode
+  (above).
+\end{itemize}
+
+\hypertarget{the-native-qe-run-track-2}{%
+\subsection{12.5 The native QE run (track
+2)}\label{the-native-qe-run-track-2}}
+
+For track 2 the same starting state is written into a plain
+\texttt{pw.x} MD input:
+\texttt{calculation=\textquotesingle{}md\textquotesingle{}},
+\texttt{ion\_velocities=\textquotesingle{}from\_input\textquotesingle{}},
+and an \texttt{ATOMIC\_VELOCITIES} card. QE expects
+velocities in bohr per Rydberg time unit (1 Rydberg time
+unit = 0.048377687 fs) and a time step in the same unit, so
+0.25 fs becomes dt = 5.167672. QE then integrates with its
+own Verlet, entirely independently of the driver.
+
+\hypertarget{validation-against-quantum-espresso-and-results-so-far}{%
+\section{13. Validation against Quantum ESPRESSO and results
+so
+far}\label{validation-against-quantum-espresso-and-results-so-far}}
+
+Validation answers three separate questions: does the driver
+reproduce QE, does MC-QBR reduce leakage, and does it give
+the right quantum statistics? The first is confirmed for the
+starting state, and the full trajectory comparison is still
+to be run. The second has evidence from small QE ensembles.
+The third has evidence from the Morse model, with one known
+discrepancy.
+
+\hypertarget{does-the-driver-reproduce-qe}{%
+\subsection{13.1 Does the driver reproduce
+QE?}\label{does-the-driver-reproduce-qe}}
+
+The test is to start native QE MD (track 2) and the driver's
+plain MD (track 2b) from the identical state, then compare
+them.
+
+\textbf{Starting state: confirmed.} For seed 1 with 16 H₂:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity at t = 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Native \texttt{pw.x} MD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Driver
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Agreement
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Total energy, kinetic + potential (QE's ``Ekin + Etot
+(const)'') & −36.56748734 Ry = −497.5260 eV & −497.526019 eV
+& better than 0.1 meV \\
+Kinetic energy & 0.52300912 Ry = 7.1159 eV & 7.1159 eV & 0.1
+meV (all digits printed) \\
+\end{longtable}
+
+The positions, velocities, cell, cutoffs and pseudopotential
+that QE reads are therefore exactly those the driver uses,
+including the unit conversions for velocities (bohr per
+Rydberg time unit) and the time step.
+
+\textbf{Trajectory comparison: pending.} The plan is to run
+both for 300 fs and compare atom positions frame by frame,
+the total energy, and every statistic of Chapter 14. Two
+independent Verlet integrations of a chaotic many-body
+system agree for a while and then separate. The meaningful
+comparisons are therefore (a) agreement over the first tens
+of femtoseconds, and (b) agreement of averaged quantities
+after that. The analysis script for this comparison is
+written: it reads \texttt{pw.x} positions, rebuilds
+velocities by central differences with the periodic minimum
+image, and measures every molecule exactly as the driver
+does. The runs were started on the machine used for this
+text, but they were stopped by its time limit before
+finishing. They belong on the cluster.
+
+\hypertarget{does-mc-qbr-reduce-leakage-in-qe-dynamics}{%
+\subsection{13.2 Does MC-QBR reduce leakage in QE
+dynamics?}\label{does-mc-qbr-reduce-leakage-in-qe-dynamics}}
+
+Earlier QE runs with 8 H₂ in a periodic box, 250 fs each
+from 1000 K, ensemble of 4 seeds per method:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantity (period-averaged E\_vib)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Traditional MD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MC-QBR
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Spread of E\_vib across molecules & 88 ± 15 meV & 14 ± 1
+meV \\
+Molecules more than 10 meV below the ZPE & 43\% & 6\% \\
+Mean E\_vib − ZPE (MC-QBR) & --- & +9.7 ± 0.2 meV \\
+\end{longtable}
+
+The +9.7 meV mean is the expected band offset of about δ/2 =
+10 meV (Chapter 7.4), so the mean sits where the method puts
+it.
+
+\includegraphics[width=1\textwidth,height=\textheight]{../figures/fig_qe_ensemble.png}\\
+
+\emph{Figure 3. Quantum ESPRESSO, 8 H₂, 4 seeds per method.
+(a) The mean vibrational energy is about the same with both
+methods. (b) The difference is the spread: traditional MD
+scatters the bonds from far below the ZPE to far above it,
+while MC-QBR holds them in the v = 0 band. (c) The total
+energy per molecule oscillates within ±0.8 meV, the normal
+Verlet fluctuation at 0.25 fs, and does not drift. The
+figure is recomputed from the saved runs. Its spread is the
+time average of the spread across molecules (88 → 13 meV),
+slightly different from the table's definition.}
+
+Single 500 fs QE runs compared the successive versions of
+the wall (one run each, so these are indications, not
+error-barred results):
+
+\includegraphics[width=0.72\textwidth,height=\textheight]{../figures/fig_wall_versions.png}\\
+
+\emph{Figure 4. Mean E\_vib − ZPE in single 500 fs QE runs
+for successive versions of the wall: traditional MD −26 meV,
+instantaneous one-sided wall +82 meV, period-averaged
+one-sided wall +69 meV, MC-QBR +11 meV.}
+
+This sequence is the experimental basis for Chapter 11, rows
+6 and 7: one-sided walls overshoot strongly, and only the
+two-sided band brings the mean back to the band offset.
+
+\hypertarget{does-mc-qbr-give-the-right-quantum-statistics}{%
+\subsection{13.3 Does MC-QBR give the right quantum
+statistics?}\label{does-mc-qbr-give-the-right-quantum-statistics}}
+
+In the Morse model at about 3300 K (200 molecules, 10 ps),
+averaged over 8 seeds for MC-QBR and 4 for traditional MD
+(Figure 5):
+
+\includegraphics[width=1\textwidth,height=\textheight]{../figures/fig_populations.png}\\
+
+\emph{Figure 5. (a) Level populations with MC-QBR (mean ±
+s.e. over 8 seeds) against quantum Boltzmann at the run's
+own temperature. (b) Error of the mean vibrational energy
+relative to the quantum value: traditional MD −66.9 ± 5.0
+meV, MC-QBR +15.4 ± 1.2 meV, of which about 10 meV is the
+band offset δ/2.}
+
+The mean vibrational energy was 15 ± 1 meV above the quantum
+expectation value. 10 meV of this is the band offset; the
+rest follows from the v = 1 excess of about 6\% relative.
+This excess is the main open problem of the method (Chapter
+15).
+
+\textbf{Larger systems.} Two further Morse sets confirm the
+picture at scale, each with 3 seeds per method (means over
+seeds; ± is the standard error where computed):
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Set
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean E\_vib − quantum value (meV)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Molecules \textgreater{} 10 meV below ZPE
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+T\_trans, second half (K)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1000 H₂, 1000 K, 2 ps & Traditional MD & −119 & 80\% &
+1536 \\
+1000 H₂, 1000 K, 2 ps & MC-QBR & +8 & 9\% & 972 \\
+2000 H₂, 3000 K, 4 ps (version 5) & Traditional MD & −65 ± 2
+& 59\% & 3174 \\
+2000 H₂, 3000 K, 4 ps (version 5) & MC-QBR & +12.5 ± 0.1 &
+11\% & 2930 \\
+\end{longtable}
+
+At 1000 K the consequence of leakage is plain. In
+traditional MD the vibrational energy drains steadily, and
+the translational temperature climbs from 1000 K to about
+1600 K in 2 ps. MC-QBR keeps both steady (Figure 6).
+
+\includegraphics[width=1\textwidth,height=\textheight]{../figures/fig_morse_1000K.png}\\
+
+\emph{Figure 6. Morse H₂, 1000 molecules, 1000 K, 3 seeds
+per method (mean ± s.e.). (a) Mean E\_vib − ZPE. (b)
+Percentage of molecules more than 10 meV below the ZPE. (c)
+Translational temperature: the energy that leaks out of the
+bonds heats translation in traditional MD.}
+
+At 3000 K with the version 5 code, the level populations
+were 0.867, 0.116 and 0.017, against Boltzmann values of
+0.872, 0.112 and 0.016. The v = 1 excess is 3\% relative,
+smaller than the 6\% of the earlier set. The jump acceptance
+ratio was 0.13 and the reflection success ratio 0.73. The
+relative energy drift over 4 ps was
+1.5×10\textsuperscript{−6} with MC-QBR and
+1.6×10\textsuperscript{−5} with traditional MD.
+
+\includegraphics[width=1\textwidth,height=\textheight]{../figures/fig_distribution_energy.png}\\
+
+\emph{Figure 7. Morse H₂, 2000 molecules, 3000 K, 4 ps, 3
+seeds per method. (a) Distribution of period-averaged E\_vib
+− ZPE over all molecules in the second half; the shaded
+strip is the v = 0 band. Traditional MD spreads the bonds
+down to zero vibrational energy (−269 meV on this axis). (b)
+Total energy per molecule: both stay within 0.04 meV per
+molecule.}
+
+MC-QBR still counts 9--11\% of molecules more than 10 meV
+below the ZPE. Two things inflate this number. The statistic
+averages E\_vib from samples taken every 10 to 20 steps,
+coarser than the every-step average the wall uses. And a
+molecule is corrected only after a full period outside its
+band. The figure is therefore an upper bound on the leakage
+the walls allow; under the same measure, traditional MD
+gives 59--80\%.
+
+\hypertarget{tests-of-the-code-itself}{%
+\subsection{13.4 Tests of the code
+itself}\label{tests-of-the-code-itself}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Restart.} A run stopped at its checkpoint and
+  restarted gives results bit-identical to an uninterrupted
+  run, including the master data file and the system CSV.
+\item
+  \textbf{Energy split.} Translation + rotation + vibration
+  kinetic energy equals each molecule's kinetic energy
+  within 6×10\textsuperscript{−8} eV (float32 storage).
+\item
+  \textbf{Velocities.} The kinetic energy recomputed from
+  stored velocities matches the stored total within
+  3×10\textsuperscript{−9} relative.
+\item
+  \textbf{Conservation.} Total linear momentum stays zero to
+  about 10\textsuperscript{−13} in every run; energy
+  conservation is discussed in Chapter 6.3.
+\end{itemize}
+
+\hypertarget{what-a-full-validation-still-needs}{%
+\subsection{13.5 What a full validation still
+needs}\label{what-a-full-validation-still-needs}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Native QE versus driver over 300 fs (track 2 against 2b),
+  as above.
+\item
+  The QE ensemble at 16 or 32 H₂ with at least 3 seeds per
+  method, over several picoseconds.
+\item
+  The same for D₂, to test the isotope dependence (ZPE
+  smaller by about √2).
+\item
+  A path-integral (PIMD) reference with i-PI and
+  \texttt{pw.x} at the same temperature. PIMD gives the
+  exact quantum statistics for this electronic structure, so
+  it is the referee's natural benchmark for the bond-length
+  distribution and the quantum kinetic energy.
+\end{enumerate}
+
+All four are prepared as jobs in the cluster package.
+
+\hypertarget{what-the-code-reports-diagnostics-master-data-and-figures}{%
+\section{14. What the code reports: diagnostics, master data
+and
+figures}\label{what-the-code-reports-diagnostics-master-data-and-figures}}
+
+Every run leaves a complete record, so any number in a paper
+can be traced back to a file. All statistics use the second
+half of the run; the first half is equilibration.
+
+\hypertarget{while-it-runs}{%
+\subsection{14.1 While it runs}\label{while-it-runs}}
+
+A progress line every 100 records gives: time; total energy
+and its change per molecule in meV; mean E\_vib − ZPE; the
+percentage of molecules more than 10 meV below the ZPE; the
+translational temperature; and, for MC-QBR, the jump
+acceptance ratio and the number of reflections so far.
+
+With \texttt{-\/-acc\_every\ N} a full acceptance report is
+printed every N steps; it is always printed at the end. It
+lists every counter of Chapters 8 and 9: jumps tried,
+outside the ladder, partner busy, attempted up and down,
+rejected for energy, rejected by the Metropolis test,
+accepted up and down, the acceptance ratio, net up − down,
+walls flagged, reflections on the ZPE side and the upper
+side, deferred, no partner, partner busy, and the reflection
+success ratio.
+\texttt{-\/-show\_acceptance\ \textless{}folder\textgreater{}}
+prints it again for a finished run.
+
+\hypertarget{the-summary}{%
+\subsection{14.2 The summary}\label{the-summary}}
+
+\texttt{\textless{}backend\textgreater{}\_summary.json}
+holds the run settings and, per method: mean E\_vib, the
+quantum expectation value at the run's own temperature, the
+ZPE, the percentage below the ZPE, the percentage more than
+50 meV above it, the spread, the level populations against
+quantum Boltzmann, the maximum total-energy deviation, the
+relative energy drift, the maximum total momentum, the
+number of dissociated molecules, and all counters.
+
+The quantum reference temperature is the mean of the
+translational and rotational temperatures, weighted by their
+degrees of freedom (3 and 2). Comparing with the run's
+actual temperature, rather than the requested one, keeps the
+comparison fair when the two methods settle at different
+temperatures.
+
+\hypertarget{the-master-data-file}{%
+\subsection{14.3 The master data
+file}\label{the-master-data-file}}
+
+Two files per method:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{system\_\textless{}backend\textgreater{}\_\textless{}method\textgreater{}.csv}},
+  one line every recorded step: kinetic, potential and total
+  energy of the system; kinetic energy split into
+  translation, rotation and vibration; total E\_vib;
+  translational and rotational temperatures; mean E\_vib −
+  ZPE; percentage below the ZPE; spread; total momentum;
+  dissociated molecules; molecules in v = 0, 1, 2;
+  reflections; jumps up and down; acceptance ratio.
+\item
+  \textbf{\texttt{master\_\textless{}backend\textgreater{}\_\textless{}method\textgreater{}.h5}},
+  one frame every \texttt{-\/-master\_every} steps, for
+  every molecule: atom positions (Å), velocities (Å/fs) and
+  forces (eV/Å); bond length; radial momentum; quantum
+  level; kinetic energy and its three parts; bond potential
+  energy; E\_vib; period-averaged E\_vib. It also stores the
+  system totals of the frame and metadata (ZPE, levels,
+  units, settings).
+\end{itemize}
+
+The file is written to disk as the run proceeds, so memory
+does not grow, and it is cut back correctly on a restart. At
+50 000 molecules each frame is about 5.5 MB before
+compression. \texttt{-\/-show\_master} lists its contents
+with units, and \texttt{load\_master()} reads it into
+Python.
+
+\hypertarget{figures}{%
+\subsection{14.4 Figures}\label{figures}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{overview.png}}, six panels: (a) mean
+  E\_vib − ZPE over time; (b) leakage, the percentage more
+  than 10 meV below the ZPE; (c) total-energy conservation;
+  (d) level populations against quantum Boltzmann; (e) the
+  distribution of period-averaged E\_vib − ZPE over all
+  molecules, with the v = 0 band shaded; (f) the jump
+  acceptance ratio over time.
+\item
+  \textbf{\texttt{phase\_space.png}}: (r, p\_r) of the
+  stored molecules with the ZPE contour and the E₀ + δ
+  contour drawn, one panel per method. This is the picture
+  of Chapter 2.
+\item
+  \textbf{\texttt{molecule\_traces.png}}: E\_vib(t) of six
+  individual molecules.
+\end{itemize}
+
+\texttt{-\/-plot\ \textless{}folder\textgreater{}} redraws
+all three from saved data without rerunning.
+
+\hypertarget{limitations-open-problems-and-next-steps}{%
+\section{15. Limitations, open problems and next
+steps}\label{limitations-open-problems-and-next-steps}}
+
+MC-QBR quantizes one thing, the vibrational energy of each
+bond, and leaves everything else classical. A referee will
+ask where that approximation stops being good. These are the
+honest answers today.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{The v = 1 excess.} The Morse runs over-populate v
+  = 1 by 3--6\% relative to Boltzmann (6\% in the
+  200-molecule set at 3300 K, 3\% in the 2000-molecule set
+  at 3000 K). The leading suspect is the J = 0 level ladder:
+  a rotating molecule has slightly lower vibrational levels,
+  and the band walls do not know this. Rotation-dependent
+  levels E\_v(J), computed with the same DVR on V\_eff(r),
+  are the planned fix.
+\item
+  \textbf{Isolated-molecule levels.} In the QE runs the
+  levels come from an isolated H₂. In a dense phase the
+  environment shifts the bond frequency, so the true local
+  ZPE differs slightly. This matters more for X--H bonds in
+  solids (brucite, iron oxyhydroxides) than for H₂. A local,
+  environment-aware level ladder is needed before moving to
+  those systems.
+\item
+  \textbf{Statistics, not quantum dynamics.} The method
+  gives quantized vibrational energies and quantum level
+  populations. It does not give tunnelling, zero-point
+  delocalization of the atoms, or quantum time-correlation
+  functions. Bond-length distributions remain classical
+  within each band. PIMD remains the reference for
+  structural quantum effects, and the comparison with PIMD
+  is still to be done.
+\item
+  \textbf{Numerical parameters.} δ (band width), the window
+  length, \texttt{p\_hop} and \texttt{hop\_vmax} are
+  choices, not physics. Results must be shown independent of
+  them. The Morse parameter scan in the cluster package does
+  this and has not been run yet. The δ/2 offset in the mean
+  energy is known and can be corrected.
+\item
+  \textbf{Low acceptance at low temperature.} Below about
+  1000 K, H₂ jumps are rare and populations relax slowly.
+  This is the physics of a stiff bond, but it means the
+  starting populations must already be right (they are,
+  Chapter 5), and long runs are needed to test detailed
+  balance at low T.
+\item
+  \textbf{Non-equilibrium use.} Everything above is about
+  equilibrium. For reaction barriers and structure
+  optimization, which the project aims at, the rate at which
+  energy flows through the walls also matters. This has not
+  been tested.
+\item
+  \textbf{Validation status.} The QE comparison is confirmed
+  at the starting state only. The full native-QE trajectory
+  comparison, the multi-seed 16--32 H₂ ensembles, D₂ and
+  PIMD are prepared but not yet run (Chapter 13.5).
+\end{enumerate}
+
+\textbf{Order of next steps.} First finish the H₂/D₂
+validation on the cluster (tracks 2, 2b and 3, plus PIMD).
+Second, add J-dependent levels and recheck the v = 1
+population. Third, generalize from H₂ to X--H bonds in a
+periodic solid, with the environment-aware ladder, for the
+iron-ore system.
+
+\hypertarget{appendix-where-each-chapter-lives-in-the-code}{%
+\section{Appendix: where each chapter lives in the
+code}\label{appendix-where-each-chapter-lives-in-the-code}}
+
+Line numbers refer to \texttt{zpe\_mcband.py} version 5
+(1203 lines), the version sent with this text.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0851}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3404}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4681}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1064}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Chapter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Topic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Function or class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lines
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3.1 & Morse potential and derivatives & \texttt{MorsePES} &
+122--143 \\
+3.1, 12 & QE reference curve, \texttt{pw.x} file mode &
+\texttt{QEPES} (\texttt{\_\_init\_\_}, \texttt{\_pw}) &
+146--206 \\
+12.2 & QE socket mode through ASE & \texttt{QESocketPES} &
+209--242 \\
+3.2 & Quantum levels (sinc-DVR); E₀ = ZPE &
+\texttt{quantum\_levels} & 247--256 \\
+3.3 & Classical vibrational period &
+\texttt{classical\_period} & 259--268 \\
+4.1 & Translation, rotation, vibration momenta &
+\texttt{Molecules.decompose\_pairs} & 283--291 \\
+4.2 & Bottom of the effective potential &
+\texttt{Molecules.veff\_min} & 296--303 \\
+4 & All energies of every molecule &
+\texttt{Molecules.energies\_full}, \texttt{energies} &
+305--324 \\
+6.3 & Shadow kinetic energy & \texttt{Molecules.shadow\_kin}
+& 326--333 \\
+8.1 & Pairs that share no molecule &
+\texttt{disjoint\_pairs} & 354--359 \\
+7.2 & Averaging window, band periods &
+\texttt{MCBand.\_\_init\_\_}, \texttt{push} & 365--383 \\
+8.2 & The random reflection move & \texttt{MCBand.\_move} &
+385--426 \\
+9 & Monte-Carlo jumps & \texttt{MCBand.step}, part 1 &
+434--467 \\
+7.3, 8.1 & Wall test, partner choice, reflection &
+\texttt{MCBand.step}, part 2 & 468--505 \\
+9.3, 14.1 & Acceptance ratios and report &
+\texttt{acceptance}, \texttt{print\_acceptance} &
+507--544 \\
+5 & Initial conditions & \texttt{initial\_conditions} &
+547--599 \\
+10 & Collision bath (Morse) & \texttt{collisions} &
+602--646 \\
+14.3 & Master data file & \texttt{MasterWriter},
+\texttt{load\_master}, \texttt{show\_master} & 649--833 \\
+6.1 & MD loop: Verlet step, then MC-QBR & \texttt{run} (step
+8f, 8h) & 836--984 \\
+14.2 & Summary and output files & \texttt{summarize},
+\texttt{save} & 987--1034 \\
+14.4 & Figures & \texttt{make\_plots} & 1052--1147 \\
+--- & Command line & \texttt{main} & 1169--1203 \\
+\end{longtable}
+
+The numbered comments in \texttt{\_move} (steps 1 to 10) and
+in \texttt{run} (steps 1 to 9) follow the same order as
+Chapter 8.2 and the diagram in Chapter 2.
+
+\end{document}

@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+# run output
+zpe_results/
+run_*/
+runs/
+*.pkl
+*.npz
+*.h5
+*_timeseries.csv
+system_*.csv
+*.extxyz
+slurm-*.out
+prod_*.out
+# QE scratch and pseudopotentials (download them, see docs/RUN_ON_CLUSTER.md)
+tmp*/
+out/
+pseudo/*.UPF
+pseudo/*.upf
+# LaTeX build files
+docs/methodology/*.aux
+docs/methodology/*.log
+docs/methodology/*.out
+docs/methodology/*.toc

@@ -1,0 +1,5 @@
+numpy>=1.22
+matplotlib>=3.5
+scipy>=1.8        # QE backend (reference-curve spline)
+h5py>=3.6         # optional: master data file as one .h5 (otherwise a folder of .npy files)
+ase>=3.23         # optional: QE socket mode
