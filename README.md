@@ -1,7 +1,8 @@
 # MC-QBR: Monte-Carlo quantized-band reflection for zero-point-energy leakage in MD and AIMD
 
 > **Work in progress.** MC-QBR is a proposed method: one possible option for treating zero-point-energy leakage in
-> molecular dynamics, not a finished or validated tool. The results below are preliminary, the comparison with
+> molecular dynamics, not a finished or validated tool. The code here is a very simplified version of the method, and
+> we are actively working on improving it. The results below are preliminary, the comparison with
 > path-integral (PIMD) reference calculations has not been done yet, and the method and code may still change.
 > Comments, tests and criticism are welcome (please open an issue).
 
@@ -83,8 +84,9 @@ The full methodology (equations, the reflection move line by line, validation an
 
 ## Status
 
-Work in progress. This repository shares the method at an early stage, as one possible way of handling ZPE leakage,
-so that it can be tested and discussed. It is not ready for production simulations.
+Work in progress. This repository shares a very simplified version of the method, at an early stage, as one
+possible way of handling ZPE leakage, so that it can be tested and discussed. We are working on improving it, and it
+is not ready for production simulations.
 
 - **Done:** the method, the Morse and QE backends, energy and momentum conservation, checkpoint/restart (bit-identical),
   the master data file, and the results above.
