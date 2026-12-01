@@ -4,7 +4,7 @@
 > molecular dynamics, not a finished or validated tool. The code here is a very simplified version of the method, and
 > we are actively working on improving it. The results below are preliminary, the comparison with
 > path-integral (PIMD) reference calculations has not been done yet, and the method and code may still change.
-> Comments, tests and criticism are welcome (please open an issue).
+> Comments, tests and criticism are welcome: see [Suggestions and contact](#suggestions-and-contact).
 
 **What it tries to do.** MC-QBR aims to keep every bond's vibrational energy at or above its quantum zero-point energy
 during molecular dynamics, while conserving total energy and momentum exactly and leaving the force engine untouched.
@@ -180,6 +180,12 @@ I gratefully acknowledge [**Dr. Amit Kumar Paul**](https://jcbose.ac.in/faculty-
 Associate Professor, Department of Chemical Sciences, Bose Institute, Unified Academic Campus, EN-80, Sector V,
 Bidhan Nagar, Kolkata 700091, India. This work was started under his guidance while I was a project student at
 Bose Institute.
+
+## Suggestions and contact
+
+This is a simplified, early version of the method, and suggestions are very welcome. If you have any suggestion,
+question or criticism, please contact us: open an [issue](https://github.com/SouvikMaity1/MC_QBR/issues) in this
+repository, or reach Souvik Maity through his GitHub profile, [SouvikMaity1](https://github.com/SouvikMaity1).
 
 ## License
 
