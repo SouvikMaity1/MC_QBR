@@ -1,20 +1,44 @@
 # MC-QBR: Monte-Carlo quantized-band reflection for zero-point-energy leakage in MD and AIMD
 
-Classical and ab initio molecular dynamics treat nuclei classically, so a bond can lose energy below its
-quantum zero-point energy (ZPE). The leaked energy then heats translation and rotation. **MC-QBR** keeps each bond's
-vibrational energy inside a quantized band of phase space, between its exact quantum level E_v and E_v + δ:
+**MC-QBR keeps every bond's vibrational energy at or above its quantum zero-point energy during molecular dynamics,
+while conserving total energy and momentum exactly and leaving the force engine untouched.**
 
-- a molecule that leaves its band is **randomly reflected** back into it: random sign of the vibrational momentum,
-  random rotation about the bond, and energy exchanged with a partner molecule;
-- molecules change level through **Monte-Carlo jumps** v → v ± 1 that obey detailed balance, giving quantum Boltzmann
-  populations;
-- every correction conserves the **total energy** (booked in velocity Verlet's shadow Hamiltonian) and the **total
-  linear momentum**. Positions, and therefore forces, are never changed.
+Classical and ab initio molecular dynamics (MD, AIMD) treat nuclei as classical particles. A classical bond may hold
+any energy, including less than its quantum zero-point energy (ZPE). Over a trajectory, energy drains out of stiff
+bonds into translation and rotation: bonds that should stay "quantum cold" fall below their ZPE, and the rest of the
+system heats up. This is **ZPE leakage**. It distorts temperatures, bond-length distributions, reaction barriers and
+isotope effects, and a better functional or basis set does not remove it.
 
-Because only momenta are touched between time steps, any force engine can be used unchanged. Two are provided: an
-analytic Morse H₂ model, and **Quantum ESPRESSO** (`pw.x`, plane-wave DFT).
+Path-integral MD (PIMD) treats nuclear quantum effects properly but costs 16 to 64 times a classical run. MC-QBR is a
+cheap correction that works on top of an ordinary MD run.
 
 ![Phase space of the H2 bond: traditional MD vs MC-QBR](docs/figures/fig_phase_space.png)
+
+*Phase space (bond length r, radial momentum p_r) of H₂ bonds at 3000 K. Left: in traditional MD many bonds sit
+inside the ZPE contour (solid line), i.e. below their zero-point energy. Right: MC-QBR keeps them in the band between
+E₀ and E₀ + δ.*
+
+## How it works
+
+Each bond's phase space is divided into **quantized bands**: a molecule in level v lives between its exact quantum
+level E_v (from a 1D Schrödinger equation on the bond potential) and E_v + δ. For v = 0 the lower wall is the ZPE.
+After every normal MD step, the method:
+
+1. **splits** each molecule's motion exactly into translation, rotation and vibration, and measures the vibrational
+   energy from the bottom of the rotating molecule's effective potential;
+2. **averages** that energy over one vibrational period, so the normal oscillation of a bond never triggers a correction;
+3. lets molecules **jump** between levels v → v ± 1 by Monte-Carlo moves that obey detailed balance, so level
+   populations follow quantum Boltzmann statistics;
+4. **randomly reflects** any molecule whose averaged energy has left its band: a random sign of the vibrational
+   momentum (not a mirror p → −p), a random rotation about the bond, and energy exchanged with a pool made of its own
+   rotation and its relative motion with a partner molecule.
+
+Every correction conserves the **total energy**, booked in velocity Verlet's shadow Hamiltonian so that thousands of
+corrections cause no drift, and the **total linear momentum**. Only momenta change, never positions, so the forces the
+engine returned stay valid. Any force engine can therefore be used unchanged. Two are included: an analytic Morse H₂
+model, and **Quantum ESPRESSO** (`pw.x`, plane-wave DFT), which is driven from Python without modification.
+
+![One time step of MC-QBR](docs/figures/step_diagram.png)
 
 ## Results so far
 
@@ -27,14 +51,42 @@ analytic Morse H₂ model, and **Quantum ESPRESSO** (`pw.x`, plane-wave DFT).
 | QE (PBE), 8 H₂, 250 fs, 4 seeds | Traditional MD | spread 88 meV | 43% |
 | | MC-QBR | spread 13 meV | 6% |
 
-At 3000 K the MC-QBR level populations are 0.867 / 0.116 / 0.017, against quantum Boltzmann values of 0.872 / 0.112 / 0.016.
-Total-energy drift stays below 0.04 meV per molecule over 4 ps.
+- At 3000 K the MC-QBR level populations are 0.867 / 0.116 / 0.017, against quantum Boltzmann values of
+  0.872 / 0.112 / 0.016.
+- Total-energy drift stays below 0.04 meV per molecule over 4 ps.
+- MC-QBR's mean sits about δ/2 = 10 meV above the quantum value by construction (molecules fill the band uniformly).
+- The 9–11% "below ZPE" left with MC-QBR is an upper bound: the statistic samples the energy more coarsely than the
+  correction does.
 
-The full methodology, all figures and the open problems are in [`docs/MC-QBR_Methodology.pdf`](docs/MC-QBR_Methodology.pdf).
+![Morse H2 at 1000 K: leakage and heating](docs/figures/fig_morse_1000K.png)
 
-**Status:** work in progress. The full trajectory comparison against native QE MD, larger QE ensembles, D₂ and a
-path-integral (PIMD) reference are prepared (`jobs/`, `pimd/`) but not yet run. Two known open issues: v = 1 is
-over-populated by 3–6% relative to Boltzmann, and the level ladder ignores rotation (J = 0).
+*At 1000 K, traditional MD drains the bonds (a), leaves 80% of them below the ZPE (b), and heats translation from
+1000 K to about 1600 K in 2 ps (c). MC-QBR keeps all three steady.*
+
+![Quantum ESPRESSO ensemble](docs/figures/fig_qe_ensemble.png)
+
+*With Quantum ESPRESSO forces, the mean vibrational energy is similar for both methods (a), but traditional MD spreads
+the bonds far below and above the ZPE while MC-QBR holds them in the band (b). Total energy shows no drift (c).*
+
+The full methodology (equations, the reflection move line by line, validation and open problems) is in
+[`docs/MC-QBR_Methodology.pdf`](docs/MC-QBR_Methodology.pdf), with its LaTeX source in `docs/methodology/`.
+
+## Status
+
+Work in progress.
+
+- **Done:** the method, the Morse and QE backends, energy and momentum conservation, checkpoint/restart (bit-identical),
+  the master data file, and the results above.
+- **Prepared, not yet run:** the full trajectory comparison against native QE MD, larger QE ensembles, D₂, and a
+  path-integral (PIMD) reference (`jobs/`, `pimd/`).
+- **Known open issues:** v = 1 is over-populated by 3–6% relative to Boltzmann; the level ladder ignores rotation
+  (J = 0) and uses isolated-molecule levels.
+
+## Requirements
+
+- Python 3.9 or newer with `numpy` and `matplotlib` (`pip install -r requirements.txt`)
+- optional: `h5py` (master data file as one `.h5`), `scipy` (QE backend), `ase` (QE socket mode)
+- for the ab initio runs: Quantum ESPRESSO (`pw.x`); for the PIMD reference: i-PI
 
 ## Quick start (any PC, no Quantum ESPRESSO needed)
 
@@ -52,6 +104,7 @@ python zpe_mcband.py --backend morse --compare --nmol 2000 --steps 40000 --temp 
 
 | Command | What it does |
 | --- | --- |
+| `--nmol N` | number of molecules (default 50 000) |
 | `--acc_every N` | print the Metropolis acceptance table every N steps |
 | `--show_acceptance <folder>` | acceptance ratios of a finished run |
 | `--plot <folder>` | redraw the figures of a finished run |
@@ -86,7 +139,22 @@ Step by step: [`docs/RUN_ON_CLUSTER.md`](docs/RUN_ON_CLUSTER.md).
 | `morse_tests/` | parameter scan of the method (band width, window, time step, jump rate) |
 | `analysis/` | ensemble statistics and the three-track comparison (native QE, QE via driver, QE + MC-QBR) |
 | `docs/` | methodology (PDF and LaTeX source), figures, run guides |
+| `examples/` | native `pw.x` MD input for the comparison run |
 | `tools/snprintf_shim.c` | workaround for a crashing Ubuntu QE 6.7 package (`LD_PRELOAD`), only if needed |
+
+## Abbreviations
+
+AIMD: ab initio molecular dynamics · DFT: density functional theory · DVR: discrete variable representation ·
+MC-QBR: Monte-Carlo quantized-band reflection · MD: molecular dynamics · PBE: Perdew–Burke–Ernzerhof functional ·
+PIMD: path-integral molecular dynamics · QE: Quantum ESPRESSO · qct: quasi-classical trajectory (traditional MD in
+the code) · ZPE: zero-point energy. The full list is in the methodology PDF.
+
+## Citing
+
+There is no publication yet. If you use this code, please cite the repository:
+
+> Souvik Maity, *MC-QBR: Monte-Carlo quantized-band reflection for zero-point-energy leakage in MD and AIMD*,
+> https://github.com/SouvikMaity1/MC_QBR (2026).
 
 ## Author
 
