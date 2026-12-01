@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # =============================================================================================
+# Copyright (C) 2026 Souvik Maity. Licensed under the GNU General Public License v3.0 (see LICENSE).
 #  MC-QBR: MONTE-CARLO QUANTIZED-BAND REFLECTION FOR ZPE LEAKAGE IN MD / AIMD   (H2, D2)
 #  version 5: vectorized for large systems (default 50 000 molecules), acceptance-ratio
 #  printing, built-in visualisation, and a master data file of all trajectories.

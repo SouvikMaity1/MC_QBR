@@ -91,3 +91,8 @@ Step by step: [`docs/RUN_ON_CLUSTER.md`](docs/RUN_ON_CLUSTER.md).
 ## Author
 
 Souvik Maity
+
+## License
+
+GNU General Public License v3.0 (GPL-3.0); see [`LICENSE`](LICENSE). You may use, modify and redistribute the code, and derived
+work that you distribute must be released under the same license.
