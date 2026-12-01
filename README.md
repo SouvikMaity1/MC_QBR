@@ -184,8 +184,10 @@ Bose Institute.
 ## Suggestions and contact
 
 This is a simplified, early version of the method, and suggestions are very welcome. If you have any suggestion,
-question or criticism, please contact us: open an [issue](https://github.com/SouvikMaity1/MC_QBR/issues) in this
-repository, or reach Souvik Maity through his GitHub profile, [SouvikMaity1](https://github.com/SouvikMaity1).
+question or criticism, please contact us:
+
+- email Souvik Maity at [maitysouvik28@gmail.com](mailto:maitysouvik28@gmail.com);
+- or open an [issue](https://github.com/SouvikMaity1/MC_QBR/issues) in this repository.
 
 ## License
 
