@@ -1,7 +1,12 @@
 # MC-QBR: Monte-Carlo quantized-band reflection for zero-point-energy leakage in MD and AIMD
 
-**MC-QBR keeps every bond's vibrational energy at or above its quantum zero-point energy during molecular dynamics,
-while conserving total energy and momentum exactly and leaving the force engine untouched.**
+> **Work in progress.** MC-QBR is a proposed method: one possible option for treating zero-point-energy leakage in
+> molecular dynamics, not a finished or validated tool. The results below are preliminary, the comparison with
+> path-integral (PIMD) reference calculations has not been done yet, and the method and code may still change.
+> Comments, tests and criticism are welcome (please open an issue).
+
+**What it tries to do.** MC-QBR aims to keep every bond's vibrational energy at or above its quantum zero-point energy
+during molecular dynamics, while conserving total energy and momentum exactly and leaving the force engine untouched.
 
 Classical and ab initio molecular dynamics (MD, AIMD) treat nuclei as classical particles. A classical bond may hold
 any energy, including less than its quantum zero-point energy (ZPE). Over a trajectory, energy drains out of stiff
@@ -9,8 +14,10 @@ bonds into translation and rotation: bonds that should stay "quantum cold" fall 
 system heats up. This is **ZPE leakage**. It distorts temperatures, bond-length distributions, reaction barriers and
 isotope effects, and a better functional or basis set does not remove it.
 
-Path-integral MD (PIMD) treats nuclear quantum effects properly but costs 16 to 64 times a classical run. MC-QBR is a
-cheap correction that works on top of an ordinary MD run.
+Path-integral MD (PIMD) treats nuclear quantum effects properly but costs 16 to 64 times a classical run. Several
+cheaper ZPE corrections have been proposed, each with its own compromises. MC-QBR explores one more option: a
+Monte-Carlo correction applied on top of an ordinary MD run, at little extra cost. Whether it is accurate enough for
+real applications is exactly what the ongoing work has to show.
 
 ![Phase space of the H2 bond: traditional MD vs MC-QBR](docs/figures/fig_phase_space.png)
 
@@ -40,7 +47,10 @@ model, and **Quantum ESPRESSO** (`pw.x`, plane-wave DFT), which is driven from P
 
 ![One time step of MC-QBR](docs/figures/step_diagram.png)
 
-## Results so far
+## Results so far (preliminary)
+
+These come from short runs, mostly with a model (Morse) potential, and a small Quantum ESPRESSO test. They show that
+the method behaves as intended; they are not yet a validation against exact quantum results.
 
 | System | Method | Mean E_vib − quantum value | Molecules > 10 meV below ZPE |
 | --- | --- | --- | --- |
@@ -73,7 +83,8 @@ The full methodology (equations, the reflection move line by line, validation an
 
 ## Status
 
-Work in progress.
+Work in progress. This repository shares the method at an early stage, as one possible way of handling ZPE leakage,
+so that it can be tested and discussed. It is not ready for production simulations.
 
 - **Done:** the method, the Morse and QE backends, energy and momentum conservation, checkpoint/restart (bit-identical),
   the master data file, and the results above.
