@@ -174,8 +174,8 @@ There is no publication yet. If you use this code, please cite the repository:
 
 ## Acknowledgements
 
-I gratefully acknowledge **Dr. Amit Kumar Paul**, Bose Institute, Kolkata, India. This work was started while I was a
-project student at Bose Institute.
+I gratefully acknowledge **Dr. Amit Kumar Paul**, Bose Institute, Kolkata, India. This work was started under his
+guidance while I was a project student at Bose Institute.
 
 ## License
 
