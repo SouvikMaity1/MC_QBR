@@ -164,12 +164,13 @@ the code) · ZPE: zero-point energy. The full list is in the methodology PDF.
 
 There is no publication yet. If you use this code, please cite the repository:
 
-> Souvik Maity, *MC-QBR: Monte-Carlo quantized-band reflection for zero-point-energy leakage in MD and AIMD*,
+> Souvik Maity and Gourhari Jana, *MC-QBR: Monte-Carlo quantized-band reflection for zero-point-energy leakage in MD and AIMD*,
 > https://github.com/SouvikMaity1/MC_QBR (2026).
 
-## Author
+## Authors
 
-Souvik Maity
+- **Souvik Maity**
+- **Dr. Gourhari Jana**, Bose Institute, Kolkata, India ([Gourhari](https://github.com/Gourhari) on GitHub)
 
 ## Acknowledgements
 
