@@ -176,8 +176,10 @@ There is no publication yet. If you use this code, please cite the repository:
 
 ## Acknowledgements
 
-I gratefully acknowledge **Dr. Amit Kumar Paul**, Bose Institute, Kolkata, India. This work was started under his
-guidance while I was a project student at Bose Institute.
+I gratefully acknowledge [**Dr. Amit Kumar Paul**](https://jcbose.ac.in/faculty-details/amit-kumar-paul),
+Associate Professor, Department of Chemical Sciences, Bose Institute, Unified Academic Campus, EN-80, Sector V,
+Bidhan Nagar, Kolkata 700091, India. This work was started under his guidance while I was a project student at
+Bose Institute.
 
 ## License
 
